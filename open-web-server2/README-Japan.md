@@ -147,3 +147,6 @@ MIT OR Apache-2.0
 ---
 
 *このREADMEを読み終えたら、あとは `cargo run` するだけ。open-runo・aruaru-dbと繋いだ瞬間、あなたのアイデアはもう「消えない」土台の上にあります。*
+
+## 2026-11-29 追記: REST 全廃(Versionless Connect へ)
+旧 `POST /v1/kv`・`GET /v1/kv/:key` を `POST /open_aruaru.Kv/Write`・`POST /open_aruaru.Kv/Read`(本文 `{"key": ...}`)へ移し、旧経路は削除(404)。**未確認**: このディレクトリはワークスペース外の古い試作でビルドできず(`cargo check` 不可)、変更はコンパイル未確認。

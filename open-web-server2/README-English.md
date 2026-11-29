@@ -147,3 +147,6 @@ MIT OR Apache-2.0
 ---
 
 *Once you've read this far, all that's left is `cargo run`. The moment it's talking to open-runo and aruaru-db, your next idea already stands on ground that doesn't disappear.*
+
+## 2026-11-29 Update: REST abolished (Versionless Connect)
+The old `POST /v1/kv` and `GET /v1/kv/:key` moved to `POST /open_aruaru.Kv/Write` and `POST /open_aruaru.Kv/Read` (body `{"key": ...}`); old routes are removed (404). **Unverified**: this directory is an old prototype outside the workspace and does not build (`cargo check` fails), so the change is not compile-checked.

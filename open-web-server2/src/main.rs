@@ -14,7 +14,7 @@
 
 use poem::{
     get, handler, listener::TcpListener, middleware::Tracing, post,
-    web::{Json, Path}, Endpoint, EndpointExt, Route, Server,
+    web::Json, Endpoint, EndpointExt, Route, Server,
 };
 use serde::{Deserialize, Serialize};
 use std::sync::Arc;
@@ -71,10 +71,16 @@ async fn write(
     })
 }
 
+/// `POST /open_aruaru.Kv/Read`(Connect、本文 `{"key": ...}`)。旧 `GET /v1/kv/:key`(REST)は削除済み(404)。
+#[derive(Debug, Deserialize)]
+struct ReadRequest {
+    key: String,
+}
+
 #[handler]
 async fn read(
     client: poem::web::Data<&RunoClient>,
-    Path(key): Path<String>,
+    Json(ReadRequest { key }): Json<ReadRequest>,
 ) -> Json<serde_json::Value> {
     let value = triple_commit::quorum_read(&client, &key, false).await;
     Json(serde_json::json!({ "key": key, "value": value }))
@@ -118,8 +124,8 @@ async fn main() -> anyhow::Result<()> {
 
     let app = Route::new()
         .at("/health", get(health))
-        .at("/v1/kv/:key", get(read))
-        .at("/v1/kv", post(write))
+        .at("/open_aruaru.Kv/Read", post(read))
+        .at("/open_aruaru.Kv/Write", post(write))
         .data(runo_client)
         .with(Tracing)
         .with(AutoConfMiddleware(autoconf));
