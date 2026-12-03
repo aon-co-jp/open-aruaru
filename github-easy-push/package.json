@@ -1,0 +1,20 @@
+{
+  "name": "github-easy-push",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Dependency manifest rebuilt from package-lock.json. The application sources are not in this repository.",
+  "dependencies": {
+    "@octokit/rest": "^22.0.0",
+    "electron-store": "^11.0.0",
+    "simple-git": "^4.0.1"
+  },
+  "devDependencies": {
+    "electron": "^43.0.0",
+    "electron-builder": "^26.15.0"
+  },
+  "overrides": {
+    "tar": "^8.1.0",
+    "minimatch": "^11.0.8"
+  }
+}
